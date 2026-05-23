@@ -1,0 +1,11 @@
+{% extends 'lottery/base.html' %}
+{% block content %}
+<h2>로그인</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="아이디"><br><br>
+    <input type="password" name="password" placeholder="비밀번호"><br><br>
+    <button type="submit">로그인</button>
+</form>
+<a href="/register/">회원가입</a>
+{% endblock %}

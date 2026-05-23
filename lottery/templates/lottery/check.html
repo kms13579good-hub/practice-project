@@ -1,0 +1,23 @@
+{% extends 'lottery/base.html' %}
+{% block content %}
+<h2>당첨 확인</h2>
+{% if message %}
+    <p>{{ message }}</p>
+{% else %}
+    <p>{{ round_number }}회차 당첨번호: {{ winning_numbers }}</p>
+    {% if results %}
+    <table border="1">
+        <tr><th>내 번호</th><th>등수</th><th>일치 개수</th></tr>
+        {% for result in results %}
+        <tr>
+            <td>{{ result.ticket.numbers }}</td>
+            <td>{{ result.rank }}등</td>
+            <td>{{ result.matched }}개</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>당첨된 복권이 없습니다.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

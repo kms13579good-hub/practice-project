@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>로또</title>
+</head>
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+            <a href="/">홈</a> |
+            <a href="/buy/">복권 구매</a> |
+            <a href="/check/">당첨 확인</a> |
+            <a href="/logout/">로그아웃</a>
+        {% else %}
+            <a href="/login/">로그인</a> |
+            <a href="/register/">회원가입</a>
+        {% endif %}
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

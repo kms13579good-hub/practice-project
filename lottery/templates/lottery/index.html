@@ -1,0 +1,19 @@
+{% extends 'lottery/base.html' %}
+{% block content %}
+<h2>내 복권 목록</h2>
+<a href="/buy/">복권 구매하기</a> | 
+<a href="/check/">당첨 확인하기</a>
+<br><br>
+<table border="1">
+    <tr><th>번호</th><th>자동/수동</th><th>구매일</th></tr>
+    {% for ticket in tickets %}
+    <tr>
+        <td>{{ ticket.numbers }}</td>
+        <td>{% if ticket.is_auto %}자동{% else %}수동{% endif %}</td>
+        <td>{{ ticket.created_at }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">구매한 복권이 없습니다.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
